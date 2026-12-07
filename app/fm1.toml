@@ -1,0 +1,18 @@
+# TETHER Terminal's build settings (fm1-base's tools/build.py)
+name = "TETHER"
+id_prefix = "FM-1_42"          # package identity: a placeholder, to settle with the firmware hub before any release
+usb_manufacturer = "TETHER"
+usb_product = "TETHER FM-1"    # the MIDI port's name: its own, so a host tells it from other firmwares
+o2 = []
+ble = false
+usb_audio_in = false           # MIDI only: the sound comes out of the DAW
+usb_audio_out = false
+usb_console = true              # a USB serial port beside USB MIDI: the host's frames (the screen, the lights), which
+                               # no DAW sees or records
+tagline = "The FM-1 as the panel and screen of firmwares running in fm1-emu"
+licence = "MPL-2.0"
+credits = "Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+author = "Vincent Cibelli"
+description = "TETHER turns the M-VAVE FM-1 into a terminal for FM-1 firmwares running in the fm1-emu plugin on a computer: its keys, buttons and encoders go out over USB MIDI to the DAW's selected track."
+tags = ["controller", "midi", "utility"]
+words = "words.tsv"

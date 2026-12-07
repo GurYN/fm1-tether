@@ -1,0 +1,12 @@
+[package]
+name = "tether-host"
+description = "The host side of the TETHER Terminal's protocol: screen rectangles and lights to the FM-1 over USB MIDI"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+midir = "0.10"
+
+[profile.release]
+opt-level = 3

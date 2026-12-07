@@ -1,0 +1,15 @@
+{
+  "name": "CTL-1 (TETHER jalon 1)",
+  "device": "CTL-1",
+  "pass_unmapped": false,
+  "keys_mode": "panel",
+  "notes": "CTL-1 stock on the FM-1, as the panel of the emulated FM-1. Keys: the 27 panel keys (leave CTL-1 at octave 0 and scale Chromatic). KNOB 1-4: put CTL-1 on bank C (press FX twice from bank A), which sends CC 16-19; absolute values, so a knob stops at 0 and 127. ENV (CC 64, held): PLAY on the emulated panel. Any MIDI channel. CTL-1's other buttons change its own pages and send nothing.",
+  "bindings": [
+    { "src": { "cc": 16 }, "to": "KNOB1", "label": "K1" },
+    { "src": { "cc": 17 }, "to": "KNOB2", "label": "K2" },
+    { "src": { "cc": 18 }, "to": "KNOB3", "label": "K3" },
+    { "src": { "cc": 19 }, "to": "KNOB4", "label": "K4" },
+    { "src": { "cc": 64 }, "to": "PLAY", "label": "ENV" },
+    { "src": { "notes": [0, 127] }, "to": "keys" }
+  ]
+}

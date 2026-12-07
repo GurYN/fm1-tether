@@ -1,0 +1,31 @@
+# TETHER Terminal in the host simulator: the panel goes out on channel 16.
+wait 600
+shot waiting.png
+key 7 down 100
+wait 50
+expect_out USB 9F 3C 64
+key 7 up
+wait 50
+expect_out USB 8F 3C 00
+press PLAY
+wait 30
+expect_out USB 9F 6A 7F
+release PLAY
+wait 30
+expect_out USB 8F 6A 00
+press OCT+
+wait 30
+expect_out USB 9F 6D 7F
+release OCT+
+wait 30
+turn K1 1
+wait 100
+expect_out USB BF 17 01
+turn SELECT -1
+wait 100
+expect_out USB BF 14 7F
+master 4096
+wait 60
+expect_out USB BF 1B 7F
+expect store_writes 0
+shot after.png

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "tether",
+  "name": "TETHER",
+  "author": "Vincent Cibelli",
+  "license": "MPL-2.0",
+  "tagline": "The FM-1 as the panel and screen of firmwares running in fm1-emu",
+  "description": "TETHER turns the M-VAVE FM-1 into a terminal for FM-1 firmwares running in the fm1-emu plugin on a computer: its keys, buttons and encoders go out over USB MIDI to the DAW's selected track.",
+  "tags": ["controller", "midi", "utility"],
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["velocity", "pressure", "screen-reader"]
+  },
+  "credits": "Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}
