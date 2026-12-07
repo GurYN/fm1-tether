@@ -3,7 +3,7 @@
   "device": "TETHER",
   "pass_unmapped": false,
   "keys_mode": "panel",
-  "notes": "The FM-1 running the TETHER Terminal firmware (version 0), as the panel of the emulated FM-1. Everything is on MIDI channel 16: the 27 keys are notes 53-79, the 14 buttons notes 96-109, the 7 encoders CC 20-26 (relative). MASTER (CC 27) is left alone: in the plugin it is the Master parameter.",
+  "notes": "The FM-1 running the TETHER Terminal firmware, as the panel of the emulated FM-1. Everything is on MIDI channel 16: the 27 keys are notes 53-79, the 14 buttons notes 96-109, the 7 encoders CC 20-26 (relative). MASTER (CC 27) and the heartbeat (CC 28, 29) are ignored here: the plugin's bridge reads them itself.",
   "bindings": [
     { "src": { "ch": 16, "note": 96 }, "to": "FX" },
     { "src": { "ch": 16, "note": 97 }, "to": "SCL" },
