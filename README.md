@@ -1,11 +1,20 @@
 # TETHER
 
 TETHER makes the M-VAVE FM-1 the panel, the screen and the lights of FM-1
-firmwares that run on a computer, in the [fm1-emu](https://github.com/joakimeriksson/fm1-emu)
-plugin. The aim: one FM-1 on the desk, one firmware per DAW track, and the
-hardware behaves as if the firmware of the selected track were installed in it.
+firmwares that run on a computer, in the **FM-1 Tether** plugin of
+[fm1-emu-tether](https://github.com/GurYN/fm1-emu-tether), a fork of Joakim
+Eriksson's [fm1-emu](https://github.com/joakimeriksson/fm1-emu). The aim: one
+FM-1 on the desk, one firmware per DAW track, and the hardware behaves as if
+the firmware of the selected track were installed in it.
 
 The sound comes out of the computer. The FM-1 is the terminal.
+
+The two halves go together:
+
+| Repository | What it holds | Runs |
+|---|---|---|
+| **fm1-tether** (this one) | the TETHER Terminal firmware, the protocol and its Rust crate | in the FM-1 |
+| [**fm1-emu-tether**](https://github.com/GurYN/fm1-emu-tether) | the FM-1 Tether plugin (AU, VST3, CLAP, application), with the bridge to the FM-1 and the firmware browser | on the computer |
 
 **Status: work in progress.** It works in Logic Pro on macOS with a real FM-1.
 The package identity (`id_prefix` in `app/fm1.toml`) is a placeholder, and
@@ -17,17 +26,19 @@ nothing here is released.
 |---|---|
 | `app/` | The TETHER Terminal, a firmware for the FM-1 built on [fm1-base](https://github.com/charlesvestal/fm1-ctl) |
 | `host/` | `tether-host`, the Rust side of the protocol, and `tether-send`, a tool that plays pictures to a real FM-1 |
-| `profiles/` | Controller profiles for the fm1-emu plugin |
+| `profiles/` | Controller profiles for the plugin |
 
-The bridge that sends the plugin's screen and lights to the FM-1 is in fm1-emu
-itself (`crates/fm1-plugin/src/tether.rs`, on the `tether-probe` branch for now).
+The bridge that sends the plugin's screen and lights to the FM-1 is in
+fm1-emu-tether ([`crates/fm1-plugin/src/tether.rs`](https://github.com/GurYN/fm1-emu-tether/blob/tether-probe/crates/fm1-plugin/src/tether.rs),
+on its `tether-probe` branch for now), which takes the `host/` crate from a
+checkout of this repository beside it.
 
 ## How it works
 
 ```
  FM-1 (TETHER Terminal)                         computer
  ┌────────────────────┐   USB MIDI, channel 16   ┌─────┐   selected track   ┌──────────────────┐
- │ keys, buttons,     │ ───────────────────────► │ DAW │ ─────────────────► │ fm1-emu instance │
+ │ keys, buttons,     │ ───────────────────────► │ DAW │ ─────────────────► │ FM-1 Tether      │
  │ encoders, MASTER   │                          └─────┘                    │ (a firmware)     │
  │                    │   SysEx frames, straight to the FM-1                │                  │
  │ screen, lights     │ ◄────────────────────────────────────────────────── │ bridge           │
@@ -67,16 +78,31 @@ app/build/host/tether_host app/tests/screen.txt app/build/host
 
 Set `BASE` to use an fm1-base somewhere else: `BASE=/path/to/fm1-ctl/base ./build.sh`.
 
-## Use it with fm1-emu
+## Use it with the plugin
 
 1. Flash `app/build/tether.fwsc` to the FM-1. Its screen shows `TERMINAL 7`.
-2. Build and install the plugin from the `tether-probe` branch of fm1-emu
-   (`tools/build_plugin.sh`).
+2. Clone [fm1-emu-tether](https://github.com/GurYN/fm1-emu-tether) beside this
+   repository, on its `tether-probe` branch, then build and install the plugin
+   (`tools/build_plugin.sh`; its
+   [README](https://github.com/GurYN/fm1-emu-tether/blob/tether-probe/crates/fm1-plugin/README.md)
+   has what it needs):
+
+   ```
+   projects/
+     fm1-ctl/
+     fm1-emu-tether/
+     fm1-tether/
+   ```
 3. Copy `profiles/tether-terminal.json` to
    `~/Library/Application Support/fm1-emu/controllers/`.
-4. In the DAW, put the plugin on a track, load a firmware in it and choose the
-   controller profile **TETHER Terminal**.
-5. Select the track. The FM-1's screen becomes the firmware's.
+4. In the DAW, put **FM-1 Tether** on a track and choose the controller profile
+   **TETHER Terminal** in it.
+5. Select the track. The FM-1 shows the firmware browser: SELECT turns through
+   the list, PLAY fetches and loads a firmware, and the FM-1's screen becomes
+   the firmware's. OCT− and HOME together bring the browser back.
+
+The plugin installs beside the original **FM-1** plugin of fm1-emu, which does
+not know the Terminal.
 
 In Logic Pro, leave input monitoring off on the tracks that are not selected:
 with it on, a track takes the panel without having the screen.
@@ -133,5 +159,16 @@ open that port, so the plugin falls back to MIDI there.
 
 The firmware (`app/`) is MPL-2.0, as fm1-base. The host crate (`host/`) is MIT.
 
-Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton
-Instruments).
+## Credits
+
+- [fm1-emu](https://github.com/joakimeriksson/fm1-emu) by Joakim Eriksson (MIT):
+  the FM-1 emulator and its plugin. TETHER's computer half,
+  [fm1-emu-tether](https://github.com/GurYN/fm1-emu-tether), is a fork of it.
+- [fm1-base](https://github.com/charlesvestal/fm1-ctl) (MPL-2.0), from fm1-ctl:
+  the firmware base the Terminal is built on.
+- felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments): the
+  hardware layer under fm1-base.
+- [The Firmware Hub](https://thefirmwarehub.com/) by zvenson (CC BY 4.0): the
+  list of community firmwares the plugin's browser follows, through the list
+  fm1-emu publishes.
+- Every firmware author, for publishing their work.

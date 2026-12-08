@@ -2,7 +2,9 @@
 
 The computer's side of the TETHER Terminal's protocol: it turns a screen
 (240 × 240, RGB565) and a set of LED levels into the frames the FM-1 draws.
-The fm1-emu plugin uses it; `tether-send` uses it to test a real FM-1 without a
+The FM-1 Tether plugin of
+[fm1-emu-tether](https://github.com/GurYN/fm1-emu-tether) (a fork of Joakim Eriksson's
+[fm1-emu](https://github.com/joakimeriksson/fm1-emu)) uses it; `tether-send` uses it to test a real FM-1 without a
 plugin.
 
 ## The library
