@@ -9,6 +9,10 @@ the firmware of the selected track were installed in it.
 
 The sound comes out of the computer. The FM-1 is the terminal.
 
+![The FM-1 Tether plugin: the panel in the FM-1's own proportions, the firmware browser beside it](docs/img/plugin-window.png)
+
+*The plugin's window: the panel in the FM-1's own proportions and colours, and the firmware browser beside it. The firmware that runs is bgirl-fm1 by Doug Smith.*
+
 The two halves go together:
 
 | Repository | What it holds | Runs |
@@ -100,6 +104,10 @@ Set `BASE` to use an fm1-base somewhere else: `BASE=/path/to/fm1-ctl/base ./buil
 5. Select the track. The FM-1 shows the firmware browser: SELECT turns through
    the list, PLAY fetches and loads a firmware, and the FM-1's screen becomes
    the firmware's. OCT− and HOME together bring the browser back.
+
+![The firmware browser on the FM-1's screen: the list, finding a word, a firmware's screen](docs/img/fm1-pages.png)
+
+*The browser on the FM-1's own screen: the list, finding a word with the keys, and a firmware's screen before it is loaded (ABYSS by Tentacle). EDIT finds, REC shows the screen, PLAY loads.*
 
 The plugin installs beside the original **FM-1** plugin of fm1-emu, which does
 not know the Terminal.
