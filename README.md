@@ -24,6 +24,12 @@ The two halves go together:
 The package identity (`id_prefix` in `app/fm1.toml`) is a placeholder, and
 nothing here is released.
 
+<img src="docs/img/terminal-waiting.png" width="360" alt="The TETHER Terminal's own page on the FM-1's screen: waiting, no instance has the focus">
+
+*The Terminal's own page on the FM-1's screen, while no instance of the plugin has it: its version,
+that it waits, and the last control it sent. Once a track with the plugin is selected, the screen
+is the firmware's.*
+
 ## What is here
 
 | Folder | What it is |
