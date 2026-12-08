@@ -90,7 +90,7 @@ Set `BASE` to use an fm1-base somewhere else: `BASE=/path/to/fm1-ctl/base ./buil
 
 ## Use it with the plugin
 
-1. Flash `app/build/tether.fwsc` to the FM-1. Its screen shows `TERMINAL 7`.
+1. Flash `app/build/tether.fwsc` to the FM-1. Its screen shows `TERMINAL 0.1.0`.
 2. Clone [fm1-emu-tether](https://github.com/GurYN/fm1-emu-tether) beside this
    repository, on its `tether-probe` branch, then build and install the plugin
    (`tools/build_plugin.sh`; its

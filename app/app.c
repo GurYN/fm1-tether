@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal (fm1-base's template, which this file starts from)
  * Copyright (C) 2026 Vincent Cibelli */
-/* TETHER Terminal, version 7: the panel out, the screen and the lights in.
+/* TETHER Terminal (its protocol: version 7, the number its hello gives): the panel out, the screen and the lights in.
  *
  * The panel, to the DAW. Every control goes out over USB-MIDI as it is, on one channel (the "panel" channel, 16), as
  * notes and controllers only: no SysEx (Ableton Live does not pass it to plugins) and not CC 7 or 10 (Logic keeps
@@ -419,7 +419,7 @@ static void draw(void)
     /* in two bands: a canvas is not as tall as the screen */
     cv_begin(240, 144, C_BLACK);
     cv_text(10, 8, &FONT_L, APP_NAME, C_WHITE);
-    cv_text(12, 46, &FONT_S, "TERMINAL 7", C_GRAY);
+    cv_text(12, 46, &FONT_S, "TERMINAL " TETHER_VERSION, C_GRAY);
     cv_rect(10, 72, 220, 1, C_LINE);
     cv_text(10, 86, &FONT_B, "WAITING", C_HI);
     cv_text(10, 106, &FONT_XS, "NO INSTANCE HAS THE FOCUS", C_GRAY);

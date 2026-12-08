@@ -8,6 +8,9 @@
 #include "plat.h"
 
 #define APP_NAME "TETHER"
+/* The Terminal's version, on its own page. The platform's APP_VERSION is a release build's alone (tools/build.py
+ * --release X.Y.Z, which wants the package's install page too): give that build this version. */
+#define TETHER_VERSION "0.1.0"
 #define APP_SPLASH_RGB RGB(72, 168, 242)
 #define APP_BLOCK 256u                   /* frames per audio block (the Terminal renders silence) */
 #define APP_TOUCH                        /* velocity from the keys (lib/touch.h) */
