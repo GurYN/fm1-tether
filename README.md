@@ -171,7 +171,8 @@ open that port, so the plugin falls back to MIDI there.
 
 ## Licence
 
-The firmware (`app/`) is MPL-2.0, as fm1-base. The host crate (`host/`) is MIT.
+The firmware (`app/`) is MPL-2.0, as fm1-base ([LICENSE](LICENSE)). The host crate (`host/`) and the
+controller profile (`profiles/`) are MIT ([host/LICENSE](host/LICENSE)).
 
 ## Credits
 
