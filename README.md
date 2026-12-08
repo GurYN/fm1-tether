@@ -39,8 +39,8 @@ is the firmware's.*
 | `profiles/` | Controller profiles for the plugin |
 
 The bridge that sends the plugin's screen and lights to the FM-1 is in
-fm1-emu-tether ([`crates/fm1-plugin/src/tether.rs`](https://github.com/GurYN/fm1-emu-tether/blob/tether-probe/crates/fm1-plugin/src/tether.rs),
-on its `tether-probe` branch for now), which takes the `host/` crate from a
+fm1-emu-tether ([`crates/fm1-plugin/src/tether.rs`](https://github.com/GurYN/fm1-emu-tether/blob/main/crates/fm1-plugin/src/tether.rs)),
+which takes the `host/` crate from a
 checkout of this repository beside it.
 
 ## How it works
@@ -92,9 +92,9 @@ Set `BASE` to use an fm1-base somewhere else: `BASE=/path/to/fm1-ctl/base ./buil
 
 1. Flash `app/build/tether.fwsc` to the FM-1. Its screen shows `TERMINAL 0.1.0`.
 2. Clone [fm1-emu-tether](https://github.com/GurYN/fm1-emu-tether) beside this
-   repository, on its `tether-probe` branch, then build and install the plugin
+   repository, then build and install the plugin
    (`tools/build_plugin.sh`; its
-   [README](https://github.com/GurYN/fm1-emu-tether/blob/tether-probe/crates/fm1-plugin/README.md)
+   [README](https://github.com/GurYN/fm1-emu-tether/blob/main/crates/fm1-plugin/README.md)
    has what it needs):
 
    ```
